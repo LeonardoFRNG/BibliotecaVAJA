@@ -24,7 +24,7 @@ public class BookController {
         
         newBook.setTitle(title);
         newBook.setAuthor(author);
-        newBook.setAvailable_copies(availableCopies);
+        newBook.setAvailableCopies(availableCopies);
         bookService.saveBook(newBook);
     }
 }

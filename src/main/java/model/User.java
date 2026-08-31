@@ -1,35 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author leonardodicaprio
- */
 public class User {
     private Integer id;
     private String username;
     private String password;
-    private String rol;
+    private String role; // Cambiado de 'rol' a 'role'
     private boolean isActive;
 
     public User() {
     }
 
-    public User(String username, String password, String rol, boolean isActive) {
+    public User(String username, String password, String role, boolean isActive) {
         this.username = username;
         this.password = password;
-        this.rol = rol;
+        this.role = role;
         this.isActive = isActive;
     }
 
-    public User(Integer id, String username, String password, String rol, boolean isActive) {
+    public User(Integer id, String username, String password, String role, boolean isActive) {
         this.id = id;
         this.username = username;
         this.password = password;
-        this.rol = rol;
+        this.role = role;
         this.isActive = isActive;
     }
 
@@ -57,21 +49,19 @@ public class User {
         this.password = password;
     }
 
-    public String getRol() {
-        return rol;
+    public String getRole() { // Coincide con Main.java
+        return role;
     }
 
-    public void setRol(String rol) {
-        this.rol = rol;
+    public void setRole(String role) {
+        this.role = role;
     }
 
-    public boolean isIsActive() {
+    public boolean isActive() { // Coincide con UserServiceImpl (!user.isActive())
         return isActive;
     }
 
-    public void setIsActive(boolean isActive) {
+    public void setActive(boolean isActive) {
         this.isActive = isActive;
     }
-    
-    
 }

@@ -58,7 +58,7 @@ public class Book {
         return availableCopies;
     }
 
-    public void setAvailable_copies(Integer availableCopies) {
+    public void setAvailableCopies(Integer availableCopies) {
         this.availableCopies = availableCopies;
     }
     

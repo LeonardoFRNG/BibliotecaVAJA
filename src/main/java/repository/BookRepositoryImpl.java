@@ -41,20 +41,68 @@ public class BookRepositoryImpl implements BookRepository {
         }
     }
     
-    // --- MÉTODOS REQUERIDOS (Con cuerpo vacío y public) ---
     @Override
     public List<Book> findAll() {
-        return null;
-    }
-
-    @Override
-    public Optional<Book> findById(Integer id) {
-        return Optional.empty();
+        List<Book> books = new java.util.ArrayList<>();
+        String sql = "SELECT * FROM Books";
+        
+        try (Connection conn = config.DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             java.sql.ResultSet rs = stmt.executeQuery()) {
+            
+            // while recorre TODAS las filas que devuelva la base de datos
+            while (rs.next()) {
+                Book book = new Book();
+                book.setId(rs.getInt("id"));
+                book.setTitle(rs.getString("title"));
+                book.setAuthor(rs.getString("author"));
+                book.setAvailableCopies(rs.getInt("available_copies"));
+                books.add(book);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al obtener libros: " + e.getMessage());
+        }
+        return books;
     }
 
     @Override
     public void updateStock(Integer bookId, int newStock) {
-        // Lo implementaremos más adelante
+        String sql = "UPDATE Books SET available_copies = ? WHERE id = ?";
+        
+        try (Connection conn = config.DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, newStock);
+            stmt.setInt(2, bookId);
+            stmt.executeUpdate(); // Ejecuta la actualización en la BD
+            
+        } catch (SQLException e) {
+            System.err.println("Error al actualizar stock: " + e.getMessage());
+        }
     }
-    
+
+   @Override
+    public Optional<Book> findById(Integer id) {
+        String sql = "SELECT * FROM Books WHERE id = ?";
+        try (Connection conn = config.DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            try (java.sql.ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    Book book = new Book();
+                    book.setId(rs.getInt("id"));
+                    book.setTitle(rs.getString("title"));
+                    book.setAuthor(rs.getString("author"));
+                    book.setAvailableCopies(rs.getInt("available_copies"));
+                    return Optional.of(book);
+                }
+            }
+        } catch (java.sql.SQLException e) {
+            System.err.println("Error al buscar libro: " + e.getMessage());
+        }
+        return Optional.empty();
+    }
 }
+
+
