@@ -30,7 +30,7 @@ Este proyecto es un **Sistema de Gestión de Biblioteca** desarrollado en **Java
 
 ---
 
-## ⚙️ Guía de Instalación
+## Guía de Instalación
 
 ### 1. Prerrequisitos
 Antes de iniciar, asegúrese de contar con el siguiente entorno configurado:
